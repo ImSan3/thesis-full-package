@@ -1,0 +1,158 @@
+{
+  "project": {
+    "title": "日语专业学生非对口岗位专业能力隐性使用的调查报告",
+    "school": "某某学院",
+    "major": "日语",
+    "author": "某某",
+    "student_id": "0000000000",
+    "advisor": "某某",
+    "year": 2027
+  },
+  "survey": {
+    "issued": 190,
+    "valid": 180,
+    "start_date": "2026-11-05",
+    "end_date": "2026-11-26",
+    "source": "微信",
+    "method": "线上问卷，通过校友与同学网络邀请填写",
+    "open_question": "您对日语专业人才培养有何建议？（选填）",
+    "disclosure": "本数据按研究设计模拟生成，用于统计分析与论文写作流程演示，不代表真实调查结果。",
+    "invalid_plan": {"screening_fail": 3, "too_fast": 4, "straight_lining": 3}
+  },
+  "screening": {
+    "text": "您是否为日语专业本科毕业、且当前从事非对口岗位工作？",
+    "levels": ["是", "否"],
+    "pass": "是"
+  },
+  "background": [
+    {
+      "code": "G1",
+      "name": "性别",
+      "role": "descriptive",
+      "question": "您的性别",
+      "levels": ["男", "女"],
+      "weights": [0.30, 0.70]
+    },
+    {
+      "code": "G2",
+      "name": "毕业届别",
+      "role": "descriptive",
+      "question": "您的毕业届别",
+      "levels": ["2021届", "2022届", "2023届", "2024届", "2025届"],
+      "weights": [0.14, 0.19, 0.23, 0.24, 0.20]
+    },
+    {
+      "code": "G3",
+      "name": "岗位类别",
+      "role": "factor",
+      "question": "您当前岗位的主要类别",
+      "levels": ["行政运营", "市场销售", "制造技术", "教育文化", "其他"],
+      "weights": [0.27, 0.24, 0.22, 0.13, 0.14],
+      "effects": {
+        "A": [0.00, 0.04, -0.02, 0.06, 0.00],
+        "B": [0.00, 0.03, 0.05, -0.03, 0.00],
+        "C": [0.00, 0.02, 0.06, 0.03, 0.00]
+      },
+      "expect": {"A": false, "B": false, "C": false}
+    },
+    {
+      "code": "G4",
+      "name": "日语能力水平",
+      "role": "factor",
+      "question": "您目前的日语能力水平",
+      "levels": ["N2及以下", "N1", "专业八级"],
+      "weights": [0.28, 0.46, 0.26],
+      "effects": {
+        "A": [0.00, 0.10, 0.16],
+        "B": [0.00, 0.30, 0.55],
+        "C": [0.00, 0.04, 0.08]
+      },
+      "expect": {"A": false, "B": true, "C": false}
+    },
+    {
+      "code": "G5",
+      "name": "在校专业实践经历",
+      "role": "factor",
+      "question": "在校期间是否有专业实践经历（实习、项目、竞赛等）",
+      "levels": ["无", "有"],
+      "weights": [0.45, 0.55],
+      "effects": {
+        "A": [0.00, 0.45],
+        "B": [0.00, 0.12],
+        "C": [0.00, 0.40]
+      },
+      "expect": {"A": true, "B": false, "C": true}
+    },
+    {
+      "code": "G6",
+      "name": "当前岗位工作年限",
+      "role": "factor",
+      "question": "您在现岗位的工作年限",
+      "levels": ["1年以内", "1至3年", "3年以上"],
+      "weights": [0.27, 0.40, 0.33],
+      "effects": {
+        "A": [0.00, 0.06, 0.10],
+        "B": [0.00, 0.10, 0.15],
+        "C": [0.00, 0.22, 0.45]
+      },
+      "expect": {"A": false, "B": false, "C": true}
+    }
+  ],
+  "dimensions": [
+    {
+      "code": "A",
+      "name": "跨文化理解与沟通",
+      "short": "跨文化沟通",
+      "target_mean": 3.24,
+      "target_sd": 0.82,
+      "target_alpha": 0.84,
+      "items": [
+        {"code": "A1", "text": "在工作会议中向不同文化背景的同事说明自己的想法", "mean": 3.28},
+        {"code": "A2", "text": "撰写或回复与境外客户、合作方往来的邮件和资料", "mean": 3.05},
+        {"code": "A3", "text": "在跨部门协作中协调不同意见并推动事情落地", "mean": 3.22},
+        {"code": "A4", "text": "接待境外来访或参与线上跨语言沟通", "mean": 3.10}
+      ]
+    },
+    {
+      "code": "B",
+      "name": "语言信息处理",
+      "short": "语言信息处理",
+      "target_mean": 3.52,
+      "target_sd": 0.80,
+      "target_alpha": 0.81,
+      "items": [
+        {"code": "B1", "text": "快速阅读篇幅较长的外文资料并提炼要点", "mean": 3.48},
+        {"code": "B2", "text": "校对、整理会议记录或业务文档", "mean": 3.62},
+        {"code": "B3", "text": "在信息不完整时查证背景并形成判断", "mean": 3.50},
+        {"code": "B4", "text": "把专业内容改写成同事容易理解的表述", "mean": 3.47}
+      ]
+    },
+    {
+      "code": "C",
+      "name": "自主学习与适应",
+      "short": "自主学习与适应",
+      "target_mean": 3.61,
+      "target_sd": 0.78,
+      "target_alpha": 0.86,
+      "items": [
+        {"code": "C1", "text": "在短时间内学会岗位需要的新工具或新流程", "mean": 3.66},
+        {"code": "C2", "text": "主动查阅资料解决不熟悉的问题", "mean": 3.70},
+        {"code": "C3", "text": "面对临时调整的工作安排及时调整自己的做法", "mean": 3.58},
+        {"code": "C4", "text": "在陌生任务里边做边总结方法", "mean": 3.52}
+      ]
+    }
+  ],
+  "relevance": {
+    "text_template": "您认为“{item}”这一行为与日语专业学习或实践训练的关联程度",
+    "target_hidden_rate": 0.15,
+    "slope": 0.28,
+    "sigma": 0.95
+  },
+  "dimension_corr": [
+    [1.00, 0.55, 0.50],
+    [0.55, 1.00, 0.55],
+    [0.50, 0.55, 1.00]
+  ],
+  "seed": 20261202,
+  "seed_search": {"enabled": true, "max_tries": 150, "allow_unexpected": 1}
+}
