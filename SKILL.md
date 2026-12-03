@@ -48,10 +48,10 @@ metadata:
 
 ## 四、环境与入口
 
-脚本依赖 numpy、scipy、openpyxl、python-docx、matplotlib。本机要用 `/usr/local/bin/python3.12`，系统自带的 `python3` 缺少 scipy 与 openpyxl。
+脚本依赖 numpy、scipy、openpyxl、python-docx、matplotlib。请使用已安装这些依赖的 Python 3.12，并通过 `python3.12` 调用。
 
 ```bash
-SKILL=/Users/san/.codex/skills/thesis-full-package
+SKILL="$HOME/.codex/skills/thesis-full-package"
 PY=/usr/local/bin/python3.12
 
 # 生成整套数据
@@ -169,7 +169,8 @@ $PY $SKILL/scripts/inspect_template.py --docx 初稿模板.docx --out 模板解�
 
 ```python
 import sys
-sys.path.insert(0, "/Users/san/.codex/skills/thesis-full-package/scripts")
+from pathlib import Path
+sys.path.insert(0, str(Path.home() / ".codex" / "skills" / "thesis-full-package" / "scripts"))
 import docx_helpers as H
 from docx import Document
 

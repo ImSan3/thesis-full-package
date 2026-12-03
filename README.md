@@ -7,8 +7,8 @@
 ## 快速开始
 
 ```bash
-SKILL=/Users/san/.codex/skills/thesis-full-package
-PY=/usr/local/bin/python3.12
+SKILL="$HOME/.codex/skills/thesis-full-package"
+PY=python3.12
 
 # 1 以示例为底稿写研究设计
 cp $SKILL/templates/design.example.json ./design.json
@@ -50,4 +50,4 @@ $PY $SKILL/scripts/verify_numbers.py --docx 论文初稿.docx --facts 数据/fac
 
 ## 依赖
 
-`/usr/local/bin/python3.12`，需要 numpy、scipy、openpyxl、python-docx、matplotlib。系统自带的 `python3` 缺少 scipy 与 openpyxl，不要用。
+Python 3.12，并安装 numpy、scipy、openpyxl、python-docx、matplotlib。以下命令通过 `python3.12` 调用。
